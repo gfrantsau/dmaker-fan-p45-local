@@ -20,7 +20,9 @@ async def async_setup_entry(
 
 
 class P45FanLevel(P45Entity, SelectEntity):
-    _attr_name = "Fan level"
+    """Expose the MIoT fan-level property with its native labels."""
+
+    _attr_name = "Fan Level"
     _attr_options: ClassVar[list[str]] = list(FAN_LEVEL_OPTIONS)
 
     def __init__(self, coordinator) -> None:
