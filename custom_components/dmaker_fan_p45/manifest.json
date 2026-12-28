@@ -1,0 +1,13 @@
+{
+  "domain": "dmaker_fan_p45",
+  "name": "Dmaker Fan P45 Local",
+  "codeowners": ["@gfrantsau"],
+  "config_flow": true,
+  "documentation": "https://github.com/gfrantsau/dmaker-fan-p45-local",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/gfrantsau/dmaker-fan-p45-local/issues",
+  "loggers": ["miio"],
+  "requirements": ["python-miio>=0.5.12"],
+  "version": "0.1.0"
+}
