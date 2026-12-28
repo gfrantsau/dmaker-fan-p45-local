@@ -7,7 +7,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import PRESET_MODES
+from .const import FAN_LEVEL_OPTIONS, PRESET_MODES
 from .entity import P45Entity
 
 
@@ -29,6 +29,7 @@ class P45Fan(P45Entity, FanEntity):
         | FanEntityFeature.OSCILLATE
     )
     _attr_preset_modes: ClassVar[list[str]] = list(PRESET_MODES)
+    _attr_speed_list: ClassVar[list[str]] = list(FAN_LEVEL_OPTIONS)
 
     def __init__(self, coordinator) -> None:
         P45Entity.__init__(self, coordinator, "fan")
@@ -46,6 +47,10 @@ class P45Fan(P45Entity, FanEntity):
             return None
 
     @property
+    def percentage_step(self) -> float:
+        return 1
+
+    @property
     def preset_mode(self) -> str | None:
         value = self.coordinator.value("mode")
         for name, raw_value in PRESET_MODES.items():
@@ -58,8 +63,8 @@ class P45Fan(P45Entity, FanEntity):
         return bool(self.coordinator.value("horizontal_swing"))
 
     @property
-    def extra_state_attributes(self) -> dict[str, int | bool | None]:
-        """Expose native P45 state for cards and automations."""
+    def extra_state_attributes(self) -> dict[str, int | bool | str | None]:
+        """Expose native P45 state and maker-specific values like Xiaomi Miot."""
         return {
             "delay_remain_time": self.coordinator.value("off_delay_time"),
             "fan_level": self.coordinator.value("fan_level"),
@@ -69,7 +74,12 @@ class P45Fan(P45Entity, FanEntity):
             ),
             "indicator_light": self.coordinator.value("indicator_light"),
             "alarm": self.coordinator.value("alarm"),
-            "child_lock": self.coordinator.value("child_lock"),
+            "physical_controls_locked": self.coordinator.value("child_lock"),
+            "natural_list": self.coordinator.value("natural_list"),
+            "natural_e": self.coordinator.value("natural_curve_1"),
+            "natural_f": self.coordinator.value("natural_curve_2"),
+            "natural_g": self.coordinator.value("natural_curve_3"),
+            "natural_h": self.coordinator.value("natural_curve_4"),
         }
 
     async def async_turn_on(self, **kwargs) -> None:
