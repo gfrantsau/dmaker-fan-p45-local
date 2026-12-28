@@ -10,11 +10,9 @@ The implementation is based on the device's MIoT profile and the exact local MIo
 
 ## Exposed functionality
 
-The main `fan` entity exposes power, 1–100% speed, Straight/Natural/Sleep preset modes, and horizontal oscillation.
+The entity layout intentionally follows `xiaomi-miot` for `dmaker.fan.p45`: `Fan`, `Indicator Light`, `Alarm`, `Horizontal Swing`, `Horizontal Swing Included Angle`, `Power Off Delay Time`, `Physical Control Locked`, `Turn Left`, and `Turn Right`. The discrete 1–4 fan level is part of the fan's MIoT state rather than a separate Home Assistant entity, while the Dmaker `natural_*` payloads are not exposed as entities.
 
-Additional entities expose the 0–480 minute power-off delay, real device-side timer remaining time, horizontal swing and swing angle, indicator light, alarm, physical control lock, and left/right movement controls. Advanced MIoT actions remain available but are disabled by default. Raw `natural_*` Dmaker curve payloads are kept as fan attributes and are not exposed as separate configuration entities.
-
-The off timer is read directly from the device and is never simulated locally. It is not simulated locally, so the remaining value survives a Home Assistant restart as long as the fan itself keeps the countdown state.
+The device-side off-delay value is read from the fan and is also retained as `delay_remain_time` on the main Fan entity for card compatibility; the integration does not simulate a countdown locally. It is not simulated locally, so the remaining value survives a Home Assistant restart as long as the fan itself keeps the countdown state.
 
 ## MIoT mapping
 
