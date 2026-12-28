@@ -19,14 +19,8 @@ class P45SwitchDescription:
 
 
 DESCRIPTIONS = [
-    P45SwitchDescription(
-        key="alarm",
-        name="Alarm",
-    ),
-    P45SwitchDescription(
-        key="horizontal_swing",
-        name="Horizontal Swing",
-    ),
+    P45SwitchDescription(key="alarm", name="Alarm"),
+    P45SwitchDescription(key="horizontal_swing", name="Horizontal Swing"),
     P45SwitchDescription(
         key="child_lock",
         name="Physical Control Locked",
@@ -44,7 +38,8 @@ async def async_setup_entry(
         [
             P45Switch(entry.runtime_data, description)
             for description in DESCRIPTIONS
-        ]
+        ],
+        update_before_add=True,
     )
 
 
@@ -61,9 +56,7 @@ class P45Switch(P45Entity, SwitchEntity):
 
     @property
     def is_on(self) -> bool:
-        return bool(
-            self.coordinator.value(self.entity_description.key)
-        )
+        return bool(self.coordinator.value(self.entity_description.key))
 
     async def async_turn_on(self, **kwargs) -> None:
         await self.coordinator.async_set_property(
