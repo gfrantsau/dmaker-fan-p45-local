@@ -4,7 +4,6 @@ from dataclasses import dataclass
 
 from homeassistant.components.number import NumberEntity, NumberEntityDescription
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -26,7 +25,6 @@ DESCRIPTIONS = [
         native_max_value=480,
         native_step=1,
         native_unit_of_measurement="min",
-        entity_category=EntityCategory.CONFIG,
         min_value=0,
         max_value=480,
         step_value=1,
