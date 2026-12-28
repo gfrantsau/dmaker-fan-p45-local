@@ -13,14 +13,3 @@ PRESET_MODES = {
     PRESET_NATURAL: 1,
     PRESET_SLEEP: 2,
 }
-
-FAN_LEVEL_OPTIONS = {
-    "Level1": 1,
-    "Level2": 2,
-    "Level3": 3,
-    "Level4": 4,
-}
-
-INDICATOR_LIGHT = "indicator_light"
-ALARM = "alarm"
-CHILD_LOCK = "child_lock"
