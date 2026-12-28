@@ -3,16 +3,16 @@
     "step": {
       "user": {
         "title": "Connect Mijia Smart Tower Fan 2",
-        "description": "Connect the fan locally using its IP address and 32-character Xiaomi MIoT token.",
+        "description": "Set up a local connection to your fan using its IP address and Xiaomi MIoT token.",
         "data": {
           "host": "IP address",
           "token": "MIoT token",
           "poll_interval": "Status polling interval (seconds)"
         },
         "data_description": {
-          "host": "The fan's local IP address.",
-          "token": "A 32-character hexadecimal Xiaomi MIoT token.",
-          "poll_interval": "How often Home Assistant reads the fan state. Lower values update faster but create more local network traffic."
+          "host": "The fan's local IP address on your home network.",
+          "token": "The 32-character hexadecimal Xiaomi MIoT token for this device.",
+          "poll_interval": "How often Home Assistant reads the fan state. A shorter interval updates the state more frequently but increases local network traffic."
         }
       }
     },
@@ -29,12 +29,12 @@
     "step": {
       "init": {
         "title": "Status polling",
-        "description": "Choose how often Home Assistant polls the fan for its current state. The integration reloads automatically after saving.",
+        "description": "Change how often Home Assistant reads the fan state. The integration reloads automatically after you save.",
         "data": {
           "poll_interval": "Status polling interval (seconds)"
         },
         "data_description": {
-          "poll_interval": "Allowed range: 5–120 seconds. Lower values update faster but increase local network traffic."
+          "poll_interval": "Choose a value from 5 to 120 seconds. Shorter intervals provide more frequent updates but increase local network traffic."
         }
       }
     }
