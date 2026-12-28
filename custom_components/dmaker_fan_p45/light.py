@@ -1,0 +1,36 @@
+from __future__ import annotations
+
+from homeassistant.components.light import ColorMode, LightEntity
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
+
+from .entity import P45Entity
+
+
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+    async_add_entities: AddEntitiesCallback,
+) -> None:
+    async_add_entities([P45IndicatorLight(entry.runtime_data)])
+
+
+class P45IndicatorLight(P45Entity, LightEntity):
+    """Indicator light entity matching Xiaomi Miot's light converter."""
+
+    _attr_name = "Indicator Light"
+    _attr_supported_color_modes = {ColorMode.ONOFF}
+
+    def __init__(self, coordinator) -> None:
+        P45Entity.__init__(self, coordinator, "indicator_light")
+
+    @property
+    def is_on(self) -> bool:
+        return bool(self.coordinator.value("indicator_light"))
+
+    async def async_turn_on(self, **kwargs) -> None:
+        await self.coordinator.async_set_property("indicator_light", True)
+
+    async def async_turn_off(self, **kwargs) -> None:
+        await self.coordinator.async_set_property("indicator_light", False)
