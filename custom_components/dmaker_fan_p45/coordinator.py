@@ -45,6 +45,7 @@ class P45Coordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
         except (TypeError, ValueError):
             self.poll_interval = DEFAULT_POLL_INTERVAL
+
         self.client = P45MiotClient(self.host, self.token)
         super().__init__(
             hass,
@@ -69,7 +70,8 @@ class P45Coordinator(DataUpdateCoordinator[dict[str, Any]]):
         except (DeviceException, OSError, TimeoutError) as err:
             if self.data:
                 _LOGGER.debug(
-                    "P45 refresh failed; retaining last state: %s", err
+                    "P45 refresh failed; retaining last state: %s",
+                    err,
                 )
                 return dict(self.data)
             raise UpdateFailedUnreachable(
@@ -86,23 +88,22 @@ class P45Coordinator(DataUpdateCoordinator[dict[str, Any]]):
     async def async_set_property(self, key: str, value: Any) -> None:
         if key not in PROPERTY_SPECS or not PROPERTY_SPECS[key].writable:
             raise ValueError(f"Unknown or non-writable P45 property: {key}")
+
         await self.hass.async_add_executor_job(
-            self.client.set_property, key, value
+            self.client.set_property,
+            key,
+            value,
         )
         data = dict(self.data or {})
         data[key] = value
         self.async_set_updated_data(data)
         await self.async_request_refresh()
 
-    async def async_write_only_property(self, key: str, value: Any) -> None:
-        spec = PROPERTY_SPECS[key]
-        await self.hass.async_add_executor_job(
-            self.client.set_raw, spec, value
-        )
-        await self.async_request_refresh()
-
     async def async_action(self, key: str) -> None:
-        await self.hass.async_add_executor_job(self.client.action, key)
+        await self.hass.async_add_executor_job(
+            self.client.action,
+            key,
+        )
         await self.async_request_refresh()
 
     @property
