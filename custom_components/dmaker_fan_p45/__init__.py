@@ -34,6 +34,7 @@ _OBSOLETE_ENTITY_KEYS = {
     "toggle",
     "toggle_mode",
     "loop_gear",
+    "child_lock",
     "start_left",
     "start_right",
 }
