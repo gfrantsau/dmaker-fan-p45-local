@@ -6,6 +6,7 @@ from typing import Any
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.const import CONF_HOST
+from homeassistant.core import callback
 from homeassistant.helpers import selector
 from miio import Device
 from miio.exceptions import DeviceException
@@ -78,7 +79,7 @@ class DmakerFanP45ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         await self.async_set_unique_id(unique_id)
                         self._abort_if_unique_id_configured()
                         return self.async_create_entry(
-                            title=f"Mijia Tower Fan 2 ({host})",
+                            title=f"Mijia Smart Tower Fan 2 ({host})",
                             data={
                                 CONF_HOST: host,
                                 CONF_TOKEN: token,
@@ -118,15 +119,14 @@ class DmakerFanP45ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
 
     @staticmethod
-    def async_get_options_flow(config_entry):
-        return DmakerFanP45OptionsFlow(config_entry)
+    @callback
+    def async_get_options_flow(config_entry: config_entries.ConfigEntry):
+        """Return the options flow for an existing config entry."""
+        return DmakerFanP45OptionsFlow()
 
 
-class DmakerFanP45OptionsFlow(config_entries.OptionsFlow):
+class DmakerFanP45OptionsFlow(config_entries.OptionsFlowWithReload):
     """Allow changing behavioural settings after the device is configured."""
-
-    def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
-        self.config_entry = config_entry
 
     async def async_step_init(self, user_input=None):
         if user_input is not None:
