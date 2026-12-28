@@ -87,7 +87,7 @@ def test_p45_polling_excludes_unsupported_natural_properties() -> None:
         "horizontal_swing_angle",
         "indicator_light",
         "alarm",
-        "child_lock",
+        "physical_controls_locked",
         "off_delay_time",
         "speed_level",
     }
