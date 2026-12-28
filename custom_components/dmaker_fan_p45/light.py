@@ -16,9 +16,7 @@ async def async_setup_entry(
     entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    async_add_entities(
-        [P45IndicatorLight(entry.runtime_data)], update_before_add=True
-    )
+    async_add_entities([P45IndicatorLight(entry.runtime_data)])
 
 
 class P45IndicatorLight(P45Entity, LightEntity):
