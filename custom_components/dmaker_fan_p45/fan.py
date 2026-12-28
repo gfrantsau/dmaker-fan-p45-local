@@ -16,17 +16,22 @@ async def async_setup_entry(
     entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    async_add_entities([P45Fan(entry.runtime_data)])
+    async_add_entities([P45Fan(entry.runtime_data)], update_before_add=True)
 
 
 class P45Fan(P45Entity, FanEntity):
-    """Main P45 fan entity matching Xiaomi Miot's fan converter."""
+    """Main P45 fan entity.
+
+    Keep the entity as a native fan with on/off and preset-mode support, but
+    deliberately do not advertise SET_SPEED. Home Assistant then renders the
+    main Fan entity as a normal on/off control instead of a speed slider.
+    """
 
     _attr_name = "Fan"
     _attr_supported_features = (
-        FanEntityFeature.SET_SPEED
+        FanEntityFeature.TURN_ON
+        | FanEntityFeature.TURN_OFF
         | FanEntityFeature.PRESET_MODE
-        | FanEntityFeature.OSCILLATE
     )
     _attr_preset_modes: ClassVar[list[str]] = list(PRESET_MODES)
 
@@ -65,7 +70,7 @@ class P45Fan(P45Entity, FanEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, int | bool | str | None]:
-        """Keep native P45 values available without creating extra entities."""
+        """Keep native P45 values available for custom cards."""
         return {
             "delay_remain_time": self.coordinator.value("off_delay_time"),
             "fan_level": self.coordinator.value("fan_level"),
