@@ -3,18 +3,23 @@
     "step": {
       "user": {
         "title": "Connect Mijia Smart Tower Fan 2",
-        "description": "Connect locally using the fan IP address, its 32-character Xiaomi token, and the status polling interval.",
+        "description": "Connect the fan locally using its IP address and 32-character Xiaomi MIoT token.",
         "data": {
           "host": "IP address",
-          "token": "Token",
+          "token": "MIoT token",
           "poll_interval": "Status polling interval (seconds)"
+        },
+        "data_description": {
+          "host": "The fan's local IP address.",
+          "token": "A 32-character hexadecimal Xiaomi MIoT token.",
+          "poll_interval": "How often Home Assistant reads the fan state. Lower values update faster but create more local network traffic."
         }
       }
     },
     "error": {
-      "cannot_connect": "Unable to connect to the device.",
-      "invalid_token": "Invalid token. Enter 32 hexadecimal characters.",
-      "wrong_model": "This device is not dmaker.fan.p45."
+      "cannot_connect": "Unable to connect to the fan. Check the IP address, token, and network connection.",
+      "invalid_token": "Enter a valid 32-character hexadecimal MIoT token.",
+      "wrong_model": "The device at this address is not a Dmaker Fan P45."
     },
     "abort": {
       "already_configured": "This fan is already configured."
@@ -23,10 +28,13 @@
   "options": {
     "step": {
       "init": {
-        "title": "Mijia Smart Tower Fan 2 settings",
-        "description": "Change the status polling interval used by Home Assistant.",
+        "title": "Status polling",
+        "description": "Choose how often Home Assistant polls the fan for its current state. The integration reloads automatically after saving.",
         "data": {
           "poll_interval": "Status polling interval (seconds)"
+        },
+        "data_description": {
+          "poll_interval": "Allowed range: 5–120 seconds. Lower values update faster but increase local network traffic."
         }
       }
     }
