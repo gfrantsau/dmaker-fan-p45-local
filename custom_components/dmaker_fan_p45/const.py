@@ -7,8 +7,8 @@ MIN_POLL_INTERVAL = 5
 MAX_POLL_INTERVAL = 120
 SLOW_POLL_INTERVAL_SECONDS = 5.0
 
-PRESET_STRAIGHT = "Straight"
-PRESET_NATURAL = "Natural"
+PRESET_STRAIGHT = "Straight Wind"
+PRESET_NATURAL = "Natural Wind"
 PRESET_SLEEP = "Sleep"
 PRESET_MODES = {
     PRESET_STRAIGHT: 0,
@@ -17,10 +17,10 @@ PRESET_MODES = {
 }
 
 FAN_LEVEL_OPTIONS = {
-    "1": 1,
-    "2": 2,
-    "3": 3,
-    "4": 4,
+    "Level1": 1,
+    "Level2": 2,
+    "Level3": 3,
+    "Level4": 4,
 }
 
 INDICATOR_LIGHT = "indicator_light"
