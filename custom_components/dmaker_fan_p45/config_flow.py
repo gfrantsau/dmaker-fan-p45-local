@@ -5,6 +5,7 @@ import logging
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.const import CONF_HOST
+from homeassistant.helpers import selector
 from miio import Device
 from miio.exceptions import DeviceException
 
