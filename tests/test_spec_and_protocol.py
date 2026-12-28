@@ -113,7 +113,7 @@ def test_action_uses_miot_service_action_did() -> None:
         (
             "action",
             {
-                "did": "2-2",
+                "did": "call-2-2",
                 "siid": 2,
                 "aiid": 2,
                 "in": [],
