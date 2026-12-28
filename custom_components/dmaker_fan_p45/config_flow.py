@@ -37,6 +37,18 @@ def _poll_interval_selector() -> selector.NumberSelector:
     )
 
 
+def _poll_interval_schema(default: int) -> vol.Schema:
+    """Return the schema for the polling interval setting."""
+    return vol.Schema(
+        {
+            vol.Required(
+                CONF_POLL_INTERVAL,
+                default=default,
+            ): _poll_interval_selector(),
+        }
+    )
+
+
 def _clean_poll_interval(value: Any) -> int:
     """Normalize the polling interval into the supported integer range."""
     try:
@@ -50,13 +62,16 @@ class DmakerFanP45ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     async def async_step_user(self, user_input=None):
+        """Handle the initial setup form."""
         errors: dict[str, str] = {}
-        if user_input:
+
+        if user_input is not None:
             host = user_input[CONF_HOST].strip()
             token = user_input[CONF_TOKEN].strip().lower().replace(" ", "")
             poll_interval = _clean_poll_interval(
                 user_input.get(CONF_POLL_INTERVAL, DEFAULT_POLL_INTERVAL)
             )
+
             try:
                 if len(token) != 32:
                     raise ValueError
@@ -69,6 +84,7 @@ class DmakerFanP45ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     info = await self.hass.async_add_executor_job(device.info)
                     model = getattr(info, "model", None)
                     _LOGGER.debug("P45 device info from %s: %s", host, info)
+
                     if model != MODEL:
                         errors["base"] = "wrong_model"
                     else:
@@ -88,12 +104,16 @@ class DmakerFanP45ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         )
                 except DeviceException as err:
                     _LOGGER.debug(
-                        "Cannot connect to P45 at %s: %s", host, err
+                        "Cannot connect to P45 at %s: %s",
+                        host,
+                        err,
                     )
                     errors["base"] = "cannot_connect"
                 except (OSError, TimeoutError) as err:
                     _LOGGER.debug(
-                        "P45 connection failed at %s: %s", host, err
+                        "P45 connection failed at %s: %s",
+                        host,
+                        err,
                     )
                     errors["base"] = "cannot_connect"
                 except Exception:
@@ -109,12 +129,8 @@ class DmakerFanP45ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 {
                     vol.Required(CONF_HOST): str,
                     vol.Required(CONF_TOKEN): str,
-                    vol.Required(
-                        CONF_POLL_INTERVAL,
-                        default=DEFAULT_POLL_INTERVAL,
-                    ): _poll_interval_selector(),
                 }
-            ),
+            ).extend(_poll_interval_schema(DEFAULT_POLL_INTERVAL)),
             errors=errors,
         )
 
@@ -126,9 +142,10 @@ class DmakerFanP45ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 
 class DmakerFanP45OptionsFlow(config_entries.OptionsFlowWithReload):
-    """Allow changing behavioural settings after the device is configured."""
+    """Handle settings that can be changed after setup."""
 
     async def async_step_init(self, user_input=None):
+        """Handle the options form."""
         if user_input is not None:
             poll_interval = _clean_poll_interval(
                 user_input.get(CONF_POLL_INTERVAL, DEFAULT_POLL_INTERVAL)
@@ -149,12 +166,5 @@ class DmakerFanP45OptionsFlow(config_entries.OptionsFlowWithReload):
         )
         return self.async_show_form(
             step_id="init",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(
-                        CONF_POLL_INTERVAL,
-                        default=current_interval,
-                    ): _poll_interval_selector(),
-                }
-            ),
+            data_schema=_poll_interval_schema(current_interval),
         )
