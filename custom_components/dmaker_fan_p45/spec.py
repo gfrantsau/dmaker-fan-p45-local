@@ -55,7 +55,7 @@ FAST_PROPERTIES: Final = (
     "horizontal_swing_angle",
     "indicator_light",
     "alarm",
-    "child_lock",
+    "physical_controls_locked",
     "off_delay_time",
     "speed_level",
 )
