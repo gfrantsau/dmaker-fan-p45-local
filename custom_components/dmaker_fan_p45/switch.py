@@ -34,6 +34,10 @@ DESCRIPTIONS = [
         name="Physical Control Locked",
         entity_category=EntityCategory.CONFIG,
     ),
+    P45SwitchDescription(
+        key="horizontal_swing",
+        name="Horizontal Swing",
+    ),
 ]
 
 
