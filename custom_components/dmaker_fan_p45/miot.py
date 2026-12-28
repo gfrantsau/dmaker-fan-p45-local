@@ -33,9 +33,6 @@ class P45MiotClient:
             return [item for item in value if isinstance(item, dict)]
         return []
 
-    def info(self) -> Any:
-        return self.device.info()
-
     def _send(self, command: str, parameters: Any) -> Any:
         try:
             response = self.device.send(command, parameters)
@@ -86,12 +83,19 @@ class P45MiotClient:
     def set_property(self, name: str, value: Any) -> None:
         spec = PROPERTY_SPECS[name]
         if not spec.writable:
-            raise ValueError(f"Property {name} is write-only and cannot be read as state")
+            raise ValueError(
+                f"Property {name} is write-only and cannot be read as state"
+            )
         self.set_raw(spec, value)
 
     def set_raw(self, spec: MiotPropertySpec, value: Any) -> None:
         payload = [
-            {"did": spec.did, "siid": spec.siid, "piid": spec.piid, "value": value}
+            {
+                "did": spec.did,
+                "siid": spec.siid,
+                "piid": spec.piid,
+                "value": value,
+            }
         ]
         response = self._send("set_properties", payload)
         items = self._result_items(response)
