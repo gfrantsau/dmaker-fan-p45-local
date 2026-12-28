@@ -12,9 +12,9 @@ The implementation is based on the device's MIoT profile and the exact local MIo
 
 The main `fan` entity exposes power, 1–100% speed, Straight/Natural/Sleep preset modes, and horizontal oscillation.
 
-Additional entities expose the native 1–4 fan level, the 0–480 minute off timer, real device-side timer remaining time, indicator light, notification sound, child lock, left/right movement controls, MIoT toggle-mode and loop-gear actions, write-only start-left/start-right controls, and the five Dmaker natural-wind string properties.
+Additional entities expose the 0–480 minute power-off delay, real device-side timer remaining time, horizontal swing and swing angle, indicator light, alarm, physical control lock, and left/right movement controls. Advanced MIoT actions remain available but are disabled by default. Raw `natural_*` Dmaker curve payloads are kept as fan attributes and are not exposed as separate configuration entities.
 
-The off timer is read directly from the device every second. It is not simulated locally, so the remaining value survives a Home Assistant restart as long as the fan itself keeps the countdown state.
+The off timer is read directly from the device and is never simulated locally. It is not simulated locally, so the remaining value survives a Home Assistant restart as long as the fan itself keeps the countdown state.
 
 ## MIoT mapping
 
@@ -39,4 +39,4 @@ The off timer is read directly from the device every second. It is not simulated
 
 Copy `custom_components/dmaker_fan_p45` into the Home Assistant `config/custom_components` directory, restart Home Assistant, then add **Dmaker Fan P45 Local** from Settings → Devices & services.
 
-Enter the fan's IP address, its local 32-character token, and the required status polling interval (5–120 seconds, default 10 seconds).
+Enter the fan's IP address, its local 32-character token, and the required status polling interval (5–120 seconds, default 10 seconds). The polling interval can later be changed from the integration's options (gear icon).
