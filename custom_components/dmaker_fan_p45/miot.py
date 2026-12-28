@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Iterable
 import logging
+from collections.abc import Iterable
 from typing import Any
 
 from miio import Device
@@ -69,7 +69,7 @@ class P45MiotClient:
             return {}
         try:
             return self._read_once(specs)
-        except Exception as err:  # noqa: BLE001
+        except Exception as err:
             if len(specs) == 1:
                 raise
             _LOGGER.debug(
