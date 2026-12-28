@@ -10,7 +10,7 @@ The implementation is based on the device's MIoT profile and the exact local MIo
 
 ## Exposed functionality
 
-The entity layout intentionally follows `xiaomi-miot` for `dmaker.fan.p45`: `Fan`, `Indicator Light`, `Alarm`, `Horizontal Swing`, `Horizontal Swing Included Angle`, `Power Off Delay Time`, `Physical Control Locked`, `Turn Left`, and `Turn Right`. The discrete 1–4 fan level is part of the fan's MIoT state rather than a separate Home Assistant entity, while the Dmaker `natural_*` payloads are not exposed as entities.
+The entity layout intentionally follows the practical `xiaomi-miot` layout for `dmaker.fan.p45`: `Fan`, `Indicator Light`, `Alarm`, `Horizontal Swing`, `Horizontal Swing Included Angle`, `Power Off Delay Time`, `Physical Control Locked`, `Turn Left`, `Turn Right`, and the required `Off Timer Remaining` sensor. The main Fan deliberately advertises on/off and preset-mode controls rather than a speed-slider feature; its native speed values remain available in state attributes for the custom card. The discrete 1–4 fan level is part of the fan's MIoT state rather than a separate Home Assistant entity, while the Dmaker `natural_*` payloads are neither exposed nor polled because some P45 devices reject those local reads.
 
 The device-side off-delay value is read from the fan and is also retained as `delay_remain_time` on the main Fan entity for card compatibility; the integration does not simulate a countdown locally. It is not simulated locally, so the remaining value survives a Home Assistant restart as long as the fan itself keeps the countdown state.
 
