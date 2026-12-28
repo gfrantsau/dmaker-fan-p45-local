@@ -44,10 +44,10 @@ PROPERTY_SPECS: Final = {
     "natural_curve_4": MiotPropertySpec("natural_curve_4", 8, 9),
 }
 
-READ_PROPERTIES: Final = tuple(
-    spec.key for spec in PROPERTY_SPECS.values() if spec.readable
-)
-FAST_PROPERTIES: Final = (
+# Only properties that back real Home Assistant entities are polled. The
+# natural_* properties exist in the MIoT spec, but the P45 customization in
+# xiaomi-miot excludes them because many devices reject their local reads.
+POLL_PROPERTIES: Final = (
     "power",
     "fan_level",
     "mode",
@@ -59,11 +59,6 @@ FAST_PROPERTIES: Final = (
     "off_delay_time",
     "speed_level",
 )
-
-# Only properties that back real Home Assistant entities are polled. The
-# natural_* properties exist in the MIoT spec, but the P45 customization in
-# xiaomi-miot excludes them because many devices reject their local reads.
-POLL_PROPERTIES: Final = FAST_PROPERTIES
 
 ACTION_SPECS: Final = {
     "toggle": MiotActionSpec("toggle", 2, 1),
