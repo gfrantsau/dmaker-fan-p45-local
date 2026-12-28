@@ -20,23 +20,17 @@ class P45SwitchDescription:
 
 DESCRIPTIONS = [
     P45SwitchDescription(
-        key="indicator_light",
-        name="Indicator Light",
-        entity_category=EntityCategory.CONFIG,
-    ),
-    P45SwitchDescription(
         key="alarm",
         name="Alarm",
-        entity_category=EntityCategory.CONFIG,
+    ),
+    P45SwitchDescription(
+        key="horizontal_swing",
+        name="Horizontal Swing",
     ),
     P45SwitchDescription(
         key="child_lock",
         name="Physical Control Locked",
         entity_category=EntityCategory.CONFIG,
-    ),
-    P45SwitchDescription(
-        key="horizontal_swing",
-        name="Horizontal Swing",
     ),
 ]
 
