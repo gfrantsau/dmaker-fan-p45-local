@@ -13,6 +13,11 @@ class P45Entity(CoordinatorEntity[P45Coordinator]):
         self._p45_key = key
         self._attr_unique_id = f"{coordinator.unique_id}_{key}"
 
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        if self.coordinator.last_update_success:
+            self.async_write_ha_state()
+
     @property
     def device_info(self) -> dict:
         return self.coordinator.device_info
