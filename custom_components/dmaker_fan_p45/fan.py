@@ -57,6 +57,21 @@ class P45Fan(P45Entity, FanEntity):
     def oscillating(self) -> bool:
         return bool(self.coordinator.value("horizontal_swing"))
 
+    @property
+    def extra_state_attributes(self) -> dict[str, int | bool | None]:
+        """Expose native P45 state for cards and automations."""
+        return {
+            "delay_remain_time": self.coordinator.value("off_delay_time"),
+            "fan_level": self.coordinator.value("fan_level"),
+            "mode_value": self.coordinator.value("mode"),
+            "horizontal_swing_angle": self.coordinator.value(
+                "horizontal_swing_angle"
+            ),
+            "indicator_light": self.coordinator.value("indicator_light"),
+            "alarm": self.coordinator.value("alarm"),
+            "child_lock": self.coordinator.value("child_lock"),
+        }
+
     async def async_turn_on(self, **kwargs) -> None:
         await self.coordinator.async_set_property("power", True)
 
