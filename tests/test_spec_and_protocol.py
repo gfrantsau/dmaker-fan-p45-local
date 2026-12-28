@@ -44,27 +44,20 @@ assert miot_path.loader is not None
 miot_path.loader.exec_module(miot_module)
 
 
-def test_p45_mapping_covers_all_known_properties() -> None:
+def test_p45_mapping_covers_supported_properties() -> None:
     properties = spec_module.PROPERTY_SPECS
-    assert len(properties) == 17
+    assert len(properties) == 10
     assert properties["power"].siid == 2
     assert properties["speed_level"].siid == 8
     assert properties["off_delay_time"].siid == 3
-    assert properties["natural_curve_4"].piid == 9
     assert properties["physical_controls_locked"].siid == 7
-    assert properties["start_left"].readable is False
-    assert properties["start_right"].readable is False
-    assert "child_lock" not in properties
 
 
-def test_p45_mapping_covers_all_actions() -> None:
+def test_p45_mapping_covers_supported_actions() -> None:
     actions = spec_module.ACTION_SPECS
     assert {(a.siid, a.aiid) for a in actions.values()} == {
-        (2, 1),
         (2, 2),
         (2, 3),
-        (8, 1),
-        (8, 2),
     }
 
 
@@ -78,8 +71,8 @@ def test_result_items_normalizes_result_list_and_single_dict() -> None:
     ]
 
 
-def test_p45_polling_excludes_unsupported_natural_properties() -> None:
-    assert set(spec_module.POLL_PROPERTIES) == {
+def test_p45_polling_exposes_only_supported_properties() -> None:
+    assert spec_module.POLL_PROPERTIES == (
         "power",
         "fan_level",
         "mode",
@@ -90,9 +83,6 @@ def test_p45_polling_excludes_unsupported_natural_properties() -> None:
         "physical_controls_locked",
         "off_delay_time",
         "speed_level",
-    }
-    assert not any(
-        name.startswith("natural_") for name in spec_module.POLL_PROPERTIES
     )
 
 
