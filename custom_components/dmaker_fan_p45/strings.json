@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connect Mijia Smart Tower Fan 2",
-        "description": "Connect locally using the fan IP address and its 32-character Xiaomi token.",
+        "description": "Connect locally using the fan IP address, its 32-character Xiaomi token, and the status polling interval.",
         "data": {
           "host": "IP address",
           "token": "Token",
@@ -18,6 +18,17 @@
     },
     "abort": {
       "already_configured": "This fan is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mijia Smart Tower Fan 2 settings",
+        "description": "Change the status polling interval used by Home Assistant.",
+        "data": {
+          "poll_interval": "Status polling interval (seconds)"
+        }
+      }
     }
   }
 }
