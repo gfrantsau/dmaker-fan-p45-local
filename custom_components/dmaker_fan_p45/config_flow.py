@@ -37,14 +37,23 @@ def _poll_interval_selector() -> selector.NumberSelector:
     )
 
 
-def _poll_interval_schema(default: int) -> vol.Schema:
-    """Return the schema for the polling interval setting."""
+def _poll_interval_schema(default: int) -> dict[Any, Any]:
+    """Return the polling interval field for a flow schema."""
+    return {
+        vol.Required(
+            CONF_POLL_INTERVAL,
+            default=default,
+        ): _poll_interval_selector(),
+    }
+
+
+def _config_schema() -> vol.Schema:
+    """Return the initial setup form schema."""
     return vol.Schema(
         {
-            vol.Required(
-                CONF_POLL_INTERVAL,
-                default=default,
-            ): _poll_interval_selector(),
+            vol.Required(CONF_HOST): str,
+            vol.Required(CONF_TOKEN): str,
+            **_poll_interval_schema(DEFAULT_POLL_INTERVAL),
         }
     )
 
@@ -125,12 +134,7 @@ class DmakerFanP45ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="user",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(CONF_HOST): str,
-                    vol.Required(CONF_TOKEN): str,
-                }
-            ).extend(_poll_interval_schema(DEFAULT_POLL_INTERVAL)),
+            data_schema=_config_schema(),
             errors=errors,
         )
 
@@ -166,5 +170,5 @@ class DmakerFanP45OptionsFlow(config_entries.OptionsFlowWithReload):
         )
         return self.async_show_form(
             step_id="init",
-            data_schema=_poll_interval_schema(current_interval),
+            data_schema=vol.Schema(_poll_interval_schema(current_interval)),
         )
