@@ -40,6 +40,8 @@ class P45Fan(P45Entity, FanEntity):
 
     @property
     def percentage(self) -> int | None:
+        if not self.is_on:
+            return 0
         value = self.coordinator.value("speed_level")
         try:
             return int(value) if value is not None else None
@@ -82,14 +84,32 @@ class P45Fan(P45Entity, FanEntity):
             "natural_h": self.coordinator.value("natural_curve_4"),
         }
 
-    async def async_turn_on(self, **kwargs) -> None:
+    async def async_turn_on(
+        self,
+        percentage: int | None = None,
+        preset_mode: str | None = None,
+        **kwargs,
+    ) -> None:
+        if percentage == 0:
+            await self.async_turn_off()
+            return
         await self.coordinator.async_set_property("power", True)
+        if percentage is not None:
+            await self.async_set_percentage(percentage)
+        if preset_mode is not None:
+            await self.async_set_preset_mode(preset_mode)
 
     async def async_turn_off(self, **kwargs) -> None:
         await self.coordinator.async_set_property("power", False)
 
     async def async_set_percentage(self, percentage: float) -> None:
-        value = max(1, min(100, round(float(percentage))))
+        value = round(float(percentage))
+        if value <= 0:
+            await self.async_turn_off()
+            return
+        value = min(100, value)
+        if not self.is_on:
+            await self.coordinator.async_set_property("power", True)
         await self.coordinator.async_set_property("speed_level", value)
 
     async def async_set_preset_mode(self, preset_mode: str) -> None:
