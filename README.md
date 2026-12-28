@@ -39,4 +39,4 @@ The off timer is read directly from the device every second. It is not simulated
 
 Copy `custom_components/dmaker_fan_p45` into the Home Assistant `config/custom_components` directory, restart Home Assistant, then add **Dmaker Fan P45 Local** from Settings → Devices & services.
 
-Enter the fan's IP address and its local 32-character token.
+Enter the fan's IP address, its local 32-character token, and the required status polling interval (5–120 seconds, default 10 seconds).
