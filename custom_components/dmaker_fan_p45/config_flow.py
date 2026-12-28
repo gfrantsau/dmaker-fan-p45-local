@@ -8,7 +8,15 @@ from homeassistant.const import CONF_HOST
 from miio import Device
 from miio.exceptions import DeviceException
 
-from .const import CONF_TOKEN, DOMAIN, MODEL
+from .const import (
+    CONF_POLL_INTERVAL,
+    CONF_TOKEN,
+    DEFAULT_POLL_INTERVAL,
+    DOMAIN,
+    MAX_POLL_INTERVAL,
+    MIN_POLL_INTERVAL,
+    MODEL,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -69,6 +77,18 @@ class DmakerFanP45ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 {
                     vol.Required(CONF_HOST): str,
                     vol.Required(CONF_TOKEN): str,
+                    vol.Required(
+                        CONF_POLL_INTERVAL,
+                        default=DEFAULT_POLL_INTERVAL,
+                    ): selector.NumberSelector(
+                        selector.NumberSelectorConfig(
+                            min=MIN_POLL_INTERVAL,
+                            max=MAX_POLL_INTERVAL,
+                            step=1,
+                            mode=selector.NumberSelectorMode.BOX,
+                            unit_of_measurement="s",
+                        )
+                    ),
                 }
             ),
             errors=errors,
