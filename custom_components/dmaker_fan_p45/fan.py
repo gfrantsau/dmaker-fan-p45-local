@@ -68,13 +68,25 @@ class P45Fan(P45Entity, FanEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, int | bool | str | None]:
+        power = self.coordinator.value("power")
+        mode = self.coordinator.value("mode")
+        fan_level = self.coordinator.value("fan_level")
+        speed_level = self.coordinator.value("speed_level")
+        horizontal_swing = self.coordinator.value("horizontal_swing")
+        angle = self.coordinator.value("horizontal_swing_angle")
         return {
+            # Native xiaomi-miot-style attribute names.
+            "fan.on": power,
+            "fan.mode": mode,
+            "fan.fan_level": fan_level,
+            "fan.horizontal_swing": horizontal_swing,
+            "dm_service.speed_level": speed_level,
+            "fan.horizontal_swing_included_angle": angle,
+            # Existing card compatibility attributes.
             "delay_remain_time": self.coordinator.value("off_delay_time"),
-            "fan_level": self.coordinator.value("fan_level"),
-            "mode_value": self.coordinator.value("mode"),
-            "horizontal_swing_angle": self.coordinator.value(
-                "horizontal_swing_angle"
-            ),
+            "fan_level": fan_level,
+            "mode_value": mode,
+            "horizontal_swing_angle": angle,
             "indicator_light": self.coordinator.value("indicator_light"),
             "alarm": self.coordinator.value("alarm"),
             "physical_controls_locked": self.coordinator.value(
