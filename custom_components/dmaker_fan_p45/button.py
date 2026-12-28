@@ -31,7 +31,8 @@ async def async_setup_entry(
         [
             P45Button(entry.runtime_data, description)
             for description in DESCRIPTIONS
-        ]
+        ],
+        update_before_add=True,
     )
 
 
