@@ -51,8 +51,10 @@ def test_p45_mapping_covers_all_known_properties() -> None:
     assert properties["speed_level"].siid == 8
     assert properties["off_delay_time"].siid == 3
     assert properties["natural_curve_4"].piid == 9
+    assert properties["physical_controls_locked"].siid == 7
     assert properties["start_left"].readable is False
     assert properties["start_right"].readable is False
+    assert "child_lock" not in properties
 
 
 def test_p45_mapping_covers_all_actions() -> None:
