@@ -1,0 +1,78 @@
+from __future__ import annotations
+
+from homeassistant.components.fan import FanEntity, FanEntityFeature
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
+
+from .const import PRESET_MODES
+from .entity import P45Entity
+
+
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+    async_add_entities: AddEntitiesCallback,
+) -> None:
+    async_add_entities([P45Fan(entry.runtime_data)])
+
+
+class P45Fan(P45Entity, FanEntity):
+    """Main fan entity using the native P45 1-100 speed property."""
+
+    _attr_name = "Fan"
+    _attr_supported_features = (
+        FanEntityFeature.SET_SPEED
+        | FanEntityFeature.PRESET_MODE
+        | FanEntityFeature.OSCILLATE
+    )
+    _attr_preset_modes = list(PRESET_MODES)
+
+    def __init__(self, coordinator) -> None:
+        P45Entity.__init__(self, coordinator, "fan")
+
+    @property
+    def is_on(self) -> bool:
+        return bool(self.coordinator.value("power"))
+
+    @property
+    def percentage(self) -> int | None:
+        value = self.coordinator.value("speed_level")
+        try:
+            return int(value) if value is not None else None
+        except (TypeError, ValueError):
+            return None
+
+    @property
+    def preset_mode(self) -> str | None:
+        value = self.coordinator.value("mode")
+        for name, raw_value in PRESET_MODES.items():
+            if raw_value == value:
+                return name
+        return None
+
+    @property
+    def oscillating(self) -> bool:
+        return bool(self.coordinator.value("horizontal_swing"))
+
+    async def async_turn_on(self, **kwargs) -> None:
+        await self.coordinator.async_set_property("power", True)
+
+    async def async_turn_off(self, **kwargs) -> None:
+        await self.coordinator.async_set_property("power", False)
+
+    async def async_set_percentage(self, percentage: float) -> None:
+        value = max(1, min(100, round(float(percentage))))
+        await self.coordinator.async_set_property("speed_level", value)
+
+    async def async_set_preset_mode(self, preset_mode: str) -> None:
+        if preset_mode not in PRESET_MODES:
+            raise ValueError(f"Unsupported P45 preset mode: {preset_mode}")
+        await self.coordinator.async_set_property(
+            "mode", PRESET_MODES[preset_mode]
+        )
+
+    async def async_oscillate(self, oscillating: bool) -> None:
+        await self.coordinator.async_set_property(
+            "horizontal_swing", bool(oscillating)
+        )
