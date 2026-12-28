@@ -36,7 +36,10 @@ class P45Coordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.host = entry.data[CONF_HOST]
         self.token = entry.data[CONF_TOKEN]
         self.unique_id = entry.unique_id or self.host
-        raw_interval = entry.data.get(CONF_POLL_INTERVAL, DEFAULT_POLL_INTERVAL)
+        raw_interval = entry.options.get(
+            CONF_POLL_INTERVAL,
+            entry.data.get(CONF_POLL_INTERVAL, DEFAULT_POLL_INTERVAL),
+        )
         try:
             self.poll_interval = max(
                 MIN_POLL_INTERVAL,
