@@ -16,11 +16,13 @@ async def async_setup_entry(
     entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    async_add_entities([P45IndicatorLight(entry.runtime_data)])
+    async_add_entities(
+        [P45IndicatorLight(entry.runtime_data)], update_before_add=True
+    )
 
 
 class P45IndicatorLight(P45Entity, LightEntity):
-    """Indicator light entity matching Xiaomi Miot's light converter."""
+    """Physical indicator-light toggle."""
 
     _attr_name = "Indicator Light"
     _attr_supported_color_modes: ClassVar[set[ColorMode]] = {ColorMode.ONOFF}
@@ -32,6 +34,10 @@ class P45IndicatorLight(P45Entity, LightEntity):
     @property
     def is_on(self) -> bool:
         return bool(self.coordinator.value("indicator_light"))
+
+    @property
+    def color_mode(self) -> ColorMode:
+        return ColorMode.ONOFF
 
     async def async_turn_on(self, **kwargs) -> None:
         await self.coordinator.async_set_property("indicator_light", True)
