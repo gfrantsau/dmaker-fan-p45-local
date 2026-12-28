@@ -21,17 +21,17 @@ class P45SwitchDescription:
 DESCRIPTIONS = [
     P45SwitchDescription(
         key="indicator_light",
-        name="Indicator light",
+        name="Indicator Light",
         entity_category=EntityCategory.CONFIG,
     ),
     P45SwitchDescription(
         key="alarm",
-        name="Notification sound",
+        name="Alarm",
         entity_category=EntityCategory.CONFIG,
     ),
     P45SwitchDescription(
         key="child_lock",
-        name="Child lock",
+        name="Physical Control Locked",
         entity_category=EntityCategory.CONFIG,
     ),
 ]
