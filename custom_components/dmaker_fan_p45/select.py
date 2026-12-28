@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import ClassVar
-
 from homeassistant.components.select import SelectEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -10,7 +8,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .entity import P45Entity
 
 
-ANGLE_OPTIONS: ClassVar[dict[str, int]] = {
+ANGLE_OPTIONS: dict[str, int] = {
     "30": 30,
     "60": 60,
     "90": 90,
@@ -31,7 +29,7 @@ class P45SwingAngle(P45Entity, SelectEntity):
     """Expose the MIoT horizontal swing included angle."""
 
     _attr_name = "Horizontal Swing Included Angle"
-    _attr_options: ClassVar[list[str]] = list(ANGLE_OPTIONS)
+    _attr_options = list(ANGLE_OPTIONS)
 
     def __init__(self, coordinator) -> None:
         P45Entity.__init__(self, coordinator, "horizontal_swing_angle")
