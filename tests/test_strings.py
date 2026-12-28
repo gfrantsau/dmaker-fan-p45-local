@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 import json
 from pathlib import Path
 
@@ -12,8 +10,12 @@ STRINGS_PATH = (
 )
 
 
+def _load_strings() -> dict:
+    return json.loads(STRINGS_PATH.read_text(encoding="utf-8"))
+
+
 def test_config_flow_strings_are_complete() -> None:
-    strings = json.loads(STRINGS_PATH.read_text(encoding="utf-8"))
+    strings = _load_strings()
 
     user_step = strings["config"]["step"]["user"]
     assert user_step["data"]["poll_interval"] == (
@@ -35,5 +37,5 @@ def test_config_flow_strings_are_complete() -> None:
 
 
 def test_config_flow_errors_are_translated() -> None:
-    errors = strings["config"]["error"]
+    errors = _load_strings()["config"]["error"]
     assert set(errors) == {"cannot_connect", "invalid_token", "wrong_model"}
