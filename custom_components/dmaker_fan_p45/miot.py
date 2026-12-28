@@ -108,7 +108,9 @@ class P45MiotClient:
     def action(self, name: str, in_list: list[Any] | None = None) -> None:
         spec: MiotActionSpec = ACTION_SPECS[name]
         payload = {
-            "did": f"action-{spec.siid}-{spec.aiid}",
+            # MIoT local action calls use the service/action identifier as the
+            # synthetic DID (the same convention used by xiaomi-miot).
+            "did": f"{spec.siid}-{spec.aiid}",
             "siid": spec.siid,
             "aiid": spec.aiid,
             "in": list(in_list or []),
