@@ -20,18 +20,8 @@ class P45NumberDescription(NumberEntityDescription):
 
 DESCRIPTIONS = [
     P45NumberDescription(
-        key="speed_level",
-        name="Speed",
-        native_min_value=1,
-        native_max_value=100,
-        native_step=1,
-        min_value=1,
-        max_value=100,
-        step_value=1,
-    ),
-    P45NumberDescription(
         key="off_delay_time",
-        name="Off timer",
+        name="Power Off Delay Time",
         native_min_value=0,
         native_max_value=480,
         native_step=1,
