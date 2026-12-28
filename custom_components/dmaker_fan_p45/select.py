@@ -6,12 +6,13 @@ from homeassistant.components.select import SelectEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.restore_state import RestoreEntity
 
 from .entity import P45Entity
 
 
-class P45SwingAngle(P45Entity, SelectEntity):
-    """Expose the MIoT horizontal swing included angle."""
+class P45SwingAngle(P45Entity, SelectEntity, RestoreEntity):
+    """Swing-angle select matching xiaomi-miot's property select."""
 
     _attr_name = "Horizontal Swing Included Angle"
     _attr_options: ClassVar[list[str]] = ["30", "60", "90", "120", "150"]
