@@ -17,6 +17,7 @@ PLATFORMS = [
     Platform.SELECT,
     Platform.SWITCH,
     Platform.BUTTON,
+    Platform.SENSOR,
 ]
 
 # Entities from earlier versions that are not created by xiaomi-miot for
@@ -25,7 +26,6 @@ PLATFORMS = [
 _OBSOLETE_ENTITY_KEYS = {
     "fan_level",
     "speed_level",
-    "off_timer_remaining",
     "natural_list",
     "natural_curve_1",
     "natural_curve_2",
