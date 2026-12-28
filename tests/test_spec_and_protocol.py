@@ -74,3 +74,29 @@ def test_result_items_normalizes_result_list_and_single_dict() -> None:
     assert client._result_items({"code": 0, "value": 5}) == [
         {"code": 0, "value": 5}
     ]
+
+
+def test_action_uses_miot_service_action_did() -> None:
+    class RecordingDevice:
+        def __init__(self) -> None:
+            self.calls = []
+
+        def send(self, command, parameters):
+            self.calls.append((command, parameters))
+            return {"result": [{"code": 0}]}
+
+    client = miot_module.P45MiotClient.__new__(miot_module.P45MiotClient)
+    client.device = RecordingDevice()
+    client.action("turn_left")
+
+    assert client.device.calls == [
+        (
+            "action",
+            {
+                "did": "2-2",
+                "siid": 2,
+                "aiid": 2,
+                "in": [],
+            },
+        )
+    ]
