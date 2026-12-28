@@ -7,7 +7,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import FAN_LEVEL_OPTIONS, PRESET_MODES
+from .const import PRESET_MODES
 from .entity import P45Entity
 
 
@@ -20,7 +20,7 @@ async def async_setup_entry(
 
 
 class P45Fan(P45Entity, FanEntity):
-    """Main fan entity using the native P45 1-100 speed property."""
+    """Main P45 fan entity matching Xiaomi Miot's fan converter."""
 
     _attr_name = "Fan"
     _attr_supported_features = (
@@ -29,7 +29,6 @@ class P45Fan(P45Entity, FanEntity):
         | FanEntityFeature.OSCILLATE
     )
     _attr_preset_modes: ClassVar[list[str]] = list(PRESET_MODES)
-    _attr_speed_list: ClassVar[list[str]] = list(FAN_LEVEL_OPTIONS)
 
     def __init__(self, coordinator) -> None:
         P45Entity.__init__(self, coordinator, "fan")
@@ -66,7 +65,7 @@ class P45Fan(P45Entity, FanEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, int | bool | str | None]:
-        """Expose native P45 state and maker-specific values like Xiaomi Miot."""
+        """Keep native P45 values available without creating extra entities."""
         return {
             "delay_remain_time": self.coordinator.value("off_delay_time"),
             "fan_level": self.coordinator.value("fan_level"),
@@ -77,11 +76,6 @@ class P45Fan(P45Entity, FanEntity):
             "indicator_light": self.coordinator.value("indicator_light"),
             "alarm": self.coordinator.value("alarm"),
             "physical_controls_locked": self.coordinator.value("child_lock"),
-            "natural_list": self.coordinator.value("natural_list"),
-            "natural_e": self.coordinator.value("natural_curve_1"),
-            "natural_f": self.coordinator.value("natural_curve_2"),
-            "natural_g": self.coordinator.value("natural_curve_3"),
-            "natural_h": self.coordinator.value("natural_curve_4"),
         }
 
     async def async_turn_on(
