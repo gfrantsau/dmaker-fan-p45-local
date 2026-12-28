@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import logging
-import time
 from datetime import timedelta
 from typing import Any
 
@@ -20,10 +19,9 @@ from .const import (
     DEFAULT_POLL_INTERVAL,
     MAX_POLL_INTERVAL,
     MIN_POLL_INTERVAL,
-    SLOW_POLL_INTERVAL_SECONDS,
 )
 from .miot import P45MiotClient
-from .spec import FAST_PROPERTIES, PROPERTY_SPECS
+from .spec import POLL_PROPERTIES, PROPERTY_SPECS
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -48,7 +46,6 @@ class P45Coordinator(DataUpdateCoordinator[dict[str, Any]]):
         except (TypeError, ValueError):
             self.poll_interval = DEFAULT_POLL_INTERVAL
         self.client = P45MiotClient(self.host, self.token)
-        self._last_slow_poll = 0.0
         super().__init__(
             hass,
             _LOGGER,
@@ -60,31 +57,14 @@ class P45Coordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def _async_update_data(self) -> dict[str, Any]:
         try:
-            fast = await self.hass.async_add_executor_job(
-                self.client.read, FAST_PROPERTIES
+            values = await self.hass.async_add_executor_job(
+                self.client.read, POLL_PROPERTIES
             )
-            if not fast and not self.data:
+            if not values and not self.data:
                 raise DeviceException("No MIoT properties returned")
 
             data = dict(self.data or {})
-            data.update(fast)
-
-            now = time.monotonic()
-            if (
-                not self.data
-                or now - self._last_slow_poll >= SLOW_POLL_INTERVAL_SECONDS
-            ):
-                slow = await self.hass.async_add_executor_job(
-                    self.client.read,
-                    tuple(
-                        name
-                        for name in PROPERTY_SPECS
-                        if name not in FAST_PROPERTIES
-                        and PROPERTY_SPECS[name].readable
-                    ),
-                )
-                data.update(slow)
-                self._last_slow_poll = now
+            data.update(values)
             return data
         except (DeviceException, OSError, TimeoutError) as err:
             if self.data:
