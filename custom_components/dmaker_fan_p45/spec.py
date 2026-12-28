@@ -32,7 +32,7 @@ PROPERTY_SPECS: Final = {
     "horizontal_swing_angle": MiotPropertySpec("horizontal_swing_angle", 2, 5),
     "indicator_light": MiotPropertySpec("indicator_light", 4, 1),
     "alarm": MiotPropertySpec("alarm", 5, 1),
-    "child_lock": MiotPropertySpec("child_lock", 7, 1),
+    "physical_controls_locked": MiotPropertySpec("physical_controls_locked", 7, 1),
     "off_delay_time": MiotPropertySpec("off_delay_time", 3, 1),
     "speed_level": MiotPropertySpec("speed_level", 8, 1),
     "start_left": MiotPropertySpec("start_left", 8, 3, readable=False),
