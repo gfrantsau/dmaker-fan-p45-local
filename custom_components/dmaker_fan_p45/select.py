@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import ClassVar
+
 from homeassistant.components.select import SelectEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -19,7 +21,7 @@ async def async_setup_entry(
 
 class P45FanLevel(P45Entity, SelectEntity):
     _attr_name = "Fan level"
-    _attr_options = list(FAN_LEVEL_OPTIONS)
+    _attr_options: ClassVar[list[str]] = list(FAN_LEVEL_OPTIONS)
 
     def __init__(self, coordinator) -> None:
         P45Entity.__init__(self, coordinator, "fan_level")
