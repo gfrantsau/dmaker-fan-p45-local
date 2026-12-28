@@ -10,14 +10,6 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .entity import P45Entity
 
 
-async def async_setup_entry(
-    hass: HomeAssistant,
-    entry: ConfigEntry,
-    async_add_entities: AddEntitiesCallback,
-) -> None:
-    async_add_entities([P45SwingAngle(entry.runtime_data)])
-
-
 class P45SwingAngle(P45Entity, SelectEntity):
     """Expose the MIoT horizontal swing included angle."""
 
@@ -42,3 +34,11 @@ class P45SwingAngle(P45Entity, SelectEntity):
         await self.coordinator.async_set_property(
             "horizontal_swing_angle", int(option)
         )
+
+
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+    async_add_entities: AddEntitiesCallback,
+) -> None:
+    async_add_entities([P45SwingAngle(entry.runtime_data)])
