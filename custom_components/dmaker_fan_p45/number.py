@@ -13,6 +13,9 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreNumber
 
 from .entity import P45Entity
+
+
+@dataclass(frozen=True, kw_only=True)
 class P45NumberDescription(NumberEntityDescription):
     min_value: float
     max_value: float
