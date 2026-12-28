@@ -2,10 +2,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from homeassistant.components.number import NumberEntity, NumberEntityDescription
+from homeassistant.components.number import NumberEntity, NumberEntityDescription, NumberMode
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.restore_state import RestoreNumber
 
 from .entity import P45Entity
 
@@ -38,15 +39,13 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     async_add_entities(
-        [
-            P45Number(entry.runtime_data, description)
-            for description in DESCRIPTIONS
-        ]
+        [P45Number(entry.runtime_data, description) for description in DESCRIPTIONS]
     )
 
 
-class P45Number(P45Entity, NumberEntity):
+class P45Number(P45Entity, NumberEntity, RestoreNumber):
     entity_description: P45NumberDescription
+    _attr_mode = NumberMode.AUTO
 
     def __init__(
         self, coordinator, description: P45NumberDescription
@@ -67,8 +66,6 @@ class P45Number(P45Entity, NumberEntity):
         value = max(
             description.min_value, min(description.max_value, float(value))
         )
-        value = int(
-            round(value / description.step_value)
-            * description.step_value
-        )
-        await self.coordinator.async_set_property(description.key, value)
+        if not value.is_integer():
+            raise ValueError("Power Off Delay Time must be an integer")
+        await self.coordinator.async_set_property(description.key, int(value))
