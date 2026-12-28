@@ -17,10 +17,10 @@ PRESET_MODES = {
 }
 
 FAN_LEVEL_OPTIONS = {
-    "Level 1": 1,
-    "Level 2": 2,
-    "Level 3": 3,
-    "Level 4": 4,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
 }
 
 INDICATOR_LIGHT = "indicator_light"
