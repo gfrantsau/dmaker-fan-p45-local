@@ -3,11 +3,10 @@ from __future__ import annotations
 import logging
 
 import voluptuous as vol
-from miio import Device
-from miio.exceptions import DeviceException
-
 from homeassistant import config_entries
 from homeassistant.const import CONF_HOST
+from miio import Device
+from miio.exceptions import DeviceException
 
 from .const import CONF_TOKEN, DOMAIN, MODEL
 
@@ -57,7 +56,7 @@ class DmakerFanP45ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         "P45 connection failed at %s: %s", host, err
                     )
                     errors["base"] = "cannot_connect"
-                except Exception:  # noqa: BLE001
+                except Exception:
                     _LOGGER.exception(
                         "Unexpected error while connecting to P45 at %s",
                         host,
