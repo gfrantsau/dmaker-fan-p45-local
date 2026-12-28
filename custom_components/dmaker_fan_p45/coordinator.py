@@ -14,7 +14,14 @@ from homeassistant.helpers.update_coordinator import (
 )
 from miio.exceptions import DeviceException
 
-from .const import CONF_TOKEN, SLOW_POLL_INTERVAL_SECONDS, UPDATE_INTERVAL_SECONDS
+from .const import (
+    CONF_POLL_INTERVAL,
+    CONF_TOKEN,
+    DEFAULT_POLL_INTERVAL,
+    MAX_POLL_INTERVAL,
+    MIN_POLL_INTERVAL,
+    SLOW_POLL_INTERVAL_SECONDS,
+)
 from .miot import P45MiotClient
 from .spec import FAST_PROPERTIES, PROPERTY_SPECS
 
@@ -29,13 +36,21 @@ class P45Coordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.host = entry.data[CONF_HOST]
         self.token = entry.data[CONF_TOKEN]
         self.unique_id = entry.unique_id or self.host
+        raw_interval = entry.data.get(CONF_POLL_INTERVAL, DEFAULT_POLL_INTERVAL)
+        try:
+            self.poll_interval = max(
+                MIN_POLL_INTERVAL,
+                min(MAX_POLL_INTERVAL, int(round(float(raw_interval)))),
+            )
+        except (TypeError, ValueError):
+            self.poll_interval = DEFAULT_POLL_INTERVAL
         self.client = P45MiotClient(self.host, self.token)
         self._last_slow_poll = 0.0
         super().__init__(
             hass,
             _LOGGER,
             name="Mijia Smart Tower Fan 2",
-            update_interval=timedelta(seconds=UPDATE_INTERVAL_SECONDS),
+            update_interval=timedelta(seconds=self.poll_interval),
             config_entry=entry,
             always_update=False,
         )
