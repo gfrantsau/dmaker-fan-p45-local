@@ -3,14 +3,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from homeassistant.components.number import (
-    NumberEntity,
     NumberEntityDescription,
     NumberMode,
+    RestoreNumber,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.restore_state import RestoreNumber
 
 from .entity import P45Entity
 
@@ -47,7 +46,7 @@ async def async_setup_entry(
     )
 
 
-class P45Number(P45Entity, NumberEntity, RestoreNumber):
+class P45Number(P45Entity, RestoreNumber):
     entity_description: P45NumberDescription
     _attr_mode = NumberMode.AUTO
 
