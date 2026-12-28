@@ -10,6 +10,9 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
 from .entity import P45Entity
+
+
+@dataclass(frozen=True, kw_only=True)
 class P45SwitchDescription:
     key: str
     name: str
