@@ -40,7 +40,7 @@ class P45Coordinator(DataUpdateCoordinator[dict[str, Any]]):
         try:
             self.poll_interval = max(
                 MIN_POLL_INTERVAL,
-                min(MAX_POLL_INTERVAL, int(round(float(raw_interval)))),
+                min(MAX_POLL_INTERVAL, round(float(raw_interval))),
             )
         except (TypeError, ValueError):
             self.poll_interval = DEFAULT_POLL_INTERVAL
