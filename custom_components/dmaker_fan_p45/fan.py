@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import ClassVar
+
 from homeassistant.components.fan import FanEntity, FanEntityFeature
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -26,7 +28,7 @@ class P45Fan(P45Entity, FanEntity):
         | FanEntityFeature.PRESET_MODE
         | FanEntityFeature.OSCILLATE
     )
-    _attr_preset_modes = list(PRESET_MODES)
+    _attr_preset_modes: ClassVar[list[str]] = list(PRESET_MODES)
 
     def __init__(self, coordinator) -> None:
         P45Entity.__init__(self, coordinator, "fan")
