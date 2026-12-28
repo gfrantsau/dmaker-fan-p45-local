@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from homeassistant.components.light import ColorMode, LightEntity
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -21,6 +22,7 @@ class P45IndicatorLight(P45Entity, LightEntity):
 
     _attr_name = "Indicator Light"
     _attr_supported_color_modes = {ColorMode.ONOFF}
+    _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, coordinator) -> None:
         P45Entity.__init__(self, coordinator, "indicator_light")
