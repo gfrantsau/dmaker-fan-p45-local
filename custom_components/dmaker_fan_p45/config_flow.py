@@ -39,7 +39,7 @@ def _poll_interval_selector() -> selector.NumberSelector:
 def _clean_poll_interval(value: Any) -> int:
     """Normalize the polling interval into the supported integer range."""
     try:
-        number = int(round(float(value)))
+        number = round(float(value))
     except (TypeError, ValueError):
         number = DEFAULT_POLL_INTERVAL
     return max(MIN_POLL_INTERVAL, min(MAX_POLL_INTERVAL, number))
