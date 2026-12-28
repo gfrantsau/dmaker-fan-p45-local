@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Подключение Mijia Smart Tower Fan 2",
-        "description": "Подключите вентилятор локально по IP-адресу и 32-символьному токену Xiaomi.",
+        "description": "Подключите вентилятор локально по IP-адресу, 32-символьному токену Xiaomi и задайте интервал опроса состояния.",
         "data": {
           "host": "IP-адрес",
           "token": "Токен",
@@ -18,6 +18,17 @@
     },
     "abort": {
       "already_configured": "Этот вентилятор уже настроен."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Настройки Mijia Smart Tower Fan 2",
+        "description": "Измените интервал опроса состояния, используемый Home Assistant.",
+        "data": {
+          "poll_interval": "Интервал опроса состояния (секунды)"
+        }
+      }
     }
   }
 }
