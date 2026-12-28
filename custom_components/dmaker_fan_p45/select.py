@@ -41,4 +41,6 @@ async def async_setup_entry(
     entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    async_add_entities([P45SwingAngle(entry.runtime_data)])
+    async_add_entities(
+        [P45SwingAngle(entry.runtime_data)], update_before_add=True
+    )
