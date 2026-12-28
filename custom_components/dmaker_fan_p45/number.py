@@ -21,7 +21,7 @@ class P45NumberDescription(NumberEntityDescription):
 DESCRIPTIONS = [
     P45NumberDescription(
         key="speed_level",
-        name="Speed level",
+        name="Speed",
         native_min_value=1,
         native_max_value=100,
         native_step=1,
