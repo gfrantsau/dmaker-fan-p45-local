@@ -14,7 +14,9 @@ async def async_setup_entry(
     entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    async_add_entities([P45TimerRemaining(entry.runtime_data)])
+    async_add_entities(
+        [P45TimerRemaining(entry.runtime_data)], update_before_add=True
+    )
 
 
 class P45TimerRemaining(P45Entity, SensorEntity):
