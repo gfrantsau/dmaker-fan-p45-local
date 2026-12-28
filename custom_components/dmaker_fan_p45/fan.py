@@ -20,18 +20,15 @@ async def async_setup_entry(
 
 
 class P45Fan(P45Entity, FanEntity):
-    """Main P45 fan entity.
-
-    Keep the entity as a native fan with on/off and preset-mode support, but
-    deliberately do not advertise SET_SPEED. Home Assistant then renders the
-    main Fan entity as a normal on/off control instead of a speed slider.
-    """
+    """P45 fan matching xiaomi-miot's native fan entity behavior."""
 
     _attr_name = "Fan"
     _attr_supported_features = (
-        FanEntityFeature.TURN_ON
-        | FanEntityFeature.TURN_OFF
+        FanEntityFeature.SET_SPEED
         | FanEntityFeature.PRESET_MODE
+        | FanEntityFeature.OSCILLATE
+        | FanEntityFeature.TURN_ON
+        | FanEntityFeature.TURN_OFF
     )
     _attr_preset_modes: ClassVar[list[str]] = list(PRESET_MODES)
 
@@ -44,13 +41,14 @@ class P45Fan(P45Entity, FanEntity):
 
     @property
     def percentage(self) -> int | None:
-        if not self.is_on:
-            return 0
         value = self.coordinator.value("speed_level")
+        if value is None:
+            return 0 if not self.is_on else None
         try:
-            return int(value) if value is not None else None
+            speed = int(value)
         except (TypeError, ValueError):
-            return None
+            return 0 if not self.is_on else None
+        return 0 if not self.is_on else speed
 
     @property
     def percentage_step(self) -> float:
@@ -70,7 +68,6 @@ class P45Fan(P45Entity, FanEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, int | bool | str | None]:
-        """Keep native P45 values available for custom cards."""
         return {
             "delay_remain_time": self.coordinator.value("off_delay_time"),
             "fan_level": self.coordinator.value("fan_level"),
@@ -80,7 +77,9 @@ class P45Fan(P45Entity, FanEntity):
             ),
             "indicator_light": self.coordinator.value("indicator_light"),
             "alarm": self.coordinator.value("alarm"),
-            "physical_controls_locked": self.coordinator.value("child_lock"),
+            "physical_controls_locked": self.coordinator.value(
+                "physical_controls_locked"
+            ),
         }
 
     async def async_turn_on(
@@ -89,12 +88,14 @@ class P45Fan(P45Entity, FanEntity):
         preset_mode: str | None = None,
         **kwargs,
     ) -> None:
-        if percentage == 0:
-            await self.async_turn_off()
-            return
-        await self.coordinator.async_set_property("power", True)
+        value: int | None = None
         if percentage is not None:
-            await self.async_set_percentage(percentage)
+            value = max(1, min(100, round(float(percentage))))
+        if value is None:
+            await self.coordinator.async_set_property("power", True)
+        else:
+            await self.coordinator.async_set_property("speed_level", value)
+
         if preset_mode is not None:
             await self.async_set_preset_mode(preset_mode)
 
@@ -102,14 +103,10 @@ class P45Fan(P45Entity, FanEntity):
         await self.coordinator.async_set_property("power", False)
 
     async def async_set_percentage(self, percentage: float) -> None:
-        value = round(float(percentage))
-        if value <= 0:
+        if percentage <= 0:
             await self.async_turn_off()
             return
-        value = min(100, value)
-        if not self.is_on:
-            await self.coordinator.async_set_property("power", True)
-        await self.coordinator.async_set_property("speed_level", value)
+        await self.async_turn_on(percentage=percentage)
 
     async def async_set_preset_mode(self, preset_mode: str) -> None:
         if preset_mode not in PRESET_MODES:
@@ -117,6 +114,8 @@ class P45Fan(P45Entity, FanEntity):
         await self.coordinator.async_set_property(
             "mode", PRESET_MODES[preset_mode]
         )
+        if not self.is_on:
+            await self.coordinator.async_set_property("power", True)
 
     async def async_oscillate(self, oscillating: bool) -> None:
         await self.coordinator.async_set_property(
