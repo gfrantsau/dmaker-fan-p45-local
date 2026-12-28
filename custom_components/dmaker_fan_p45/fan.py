@@ -91,9 +91,11 @@ class P45Fan(P45Entity, FanEntity):
         value: int | None = None
         if percentage is not None:
             value = max(1, min(100, round(float(percentage))))
-        if value is None:
+
+        if not self.is_on:
             await self.coordinator.async_set_property("power", True)
-        else:
+
+        if value is not None:
             await self.coordinator.async_set_property("speed_level", value)
 
         if preset_mode is not None:
@@ -114,8 +116,6 @@ class P45Fan(P45Entity, FanEntity):
         await self.coordinator.async_set_property(
             "mode", PRESET_MODES[preset_mode]
         )
-        if not self.is_on:
-            await self.coordinator.async_set_property("power", True)
 
     async def async_oscillate(self, oscillating: bool) -> None:
         await self.coordinator.async_set_property(
