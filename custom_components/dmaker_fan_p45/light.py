@@ -3,8 +3,10 @@ from __future__ import annotations
 from typing import ClassVar
 
 from homeassistant.components.light import ColorMode, LightEntity
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
+from homeassistant.helpers.restore_state import RestoreEntity
+
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -19,8 +21,8 @@ async def async_setup_entry(
     async_add_entities([P45IndicatorLight(entry.runtime_data)])
 
 
-class P45IndicatorLight(P45Entity, LightEntity):
-    """Physical indicator-light toggle."""
+class P45IndicatorLight(P45Entity, LightEntity, RestoreEntity):
+    """Indicator light matching xiaomi-miot's config light entity."""
 
     _attr_name = "Indicator Light"
     _attr_supported_color_modes: ClassVar[set[ColorMode]] = {ColorMode.ONOFF}
@@ -31,11 +33,16 @@ class P45IndicatorLight(P45Entity, LightEntity):
 
     @property
     def is_on(self) -> bool:
-        return bool(self.coordinator.value("indicator_light"))
+        value = self.coordinator.value("indicator_light")
+        return bool(value) if value is not None else False
 
     @property
     def color_mode(self) -> ColorMode:
         return ColorMode.ONOFF
+
+    def _restore_state(self) -> bool | None:
+        state = self.coordinator.value("indicator_light")
+        return bool(state) if state is not None else None
 
     async def async_turn_on(self, **kwargs) -> None:
         await self.coordinator.async_set_property("indicator_light", True)
