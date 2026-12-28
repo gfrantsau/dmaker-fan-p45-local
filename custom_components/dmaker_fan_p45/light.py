@@ -10,6 +10,16 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
 from .entity import P45Entity
+
+
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+    async_add_entities: AddEntitiesCallback,
+) -> None:
+    async_add_entities([P45IndicatorLight(entry.runtime_data)])
+
+
 class P45IndicatorLight(P45Entity, LightEntity, RestoreEntity):
     """Indicator light matching xiaomi-miot's config light entity."""
 
@@ -28,10 +38,6 @@ class P45IndicatorLight(P45Entity, LightEntity, RestoreEntity):
     @property
     def color_mode(self) -> ColorMode:
         return ColorMode.ONOFF
-
-    def _restore_state(self) -> bool | None:
-        state = self.coordinator.value("indicator_light")
-        return bool(state) if state is not None else None
 
     async def async_turn_on(self, **kwargs) -> None:
         await self.coordinator.async_set_property("indicator_light", True)
