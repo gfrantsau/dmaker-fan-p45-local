@@ -6,7 +6,8 @@
         "description": "Connect locally using the fan IP address and its 32-character Xiaomi token.",
         "data": {
           "host": "IP address",
-          "token": "Token"
+          "token": "Token",
+          "poll_interval": "Status polling interval (seconds)"
         }
       }
     },
