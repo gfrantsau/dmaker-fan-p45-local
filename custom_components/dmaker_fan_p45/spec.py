@@ -53,12 +53,17 @@ FAST_PROPERTIES: Final = (
     "mode",
     "horizontal_swing",
     "horizontal_swing_angle",
+    "indicator_light",
+    "alarm",
+    "child_lock",
     "off_delay_time",
     "speed_level",
 )
-SLOW_PROPERTIES: Final = tuple(
-    key for key in READ_PROPERTIES if key not in FAST_PROPERTIES
-)
+
+# Only properties that back real Home Assistant entities are polled. The
+# natural_* properties exist in the MIoT spec, but the P45 customization in
+# xiaomi-miot excludes them because many devices reject their local reads.
+POLL_PROPERTIES: Final = FAST_PROPERTIES
 
 ACTION_SPECS: Final = {
     "toggle": MiotActionSpec("toggle", 2, 1),
