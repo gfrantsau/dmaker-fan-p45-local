@@ -76,6 +76,24 @@ def test_result_items_normalizes_result_list_and_single_dict() -> None:
     ]
 
 
+def test_p45_polling_excludes_unsupported_natural_properties() -> None:
+    assert set(spec_module.POLL_PROPERTIES) == {
+        "power",
+        "fan_level",
+        "mode",
+        "horizontal_swing",
+        "horizontal_swing_angle",
+        "indicator_light",
+        "alarm",
+        "child_lock",
+        "off_delay_time",
+        "speed_level",
+    }
+    assert not any(
+        name.startswith("natural_") for name in spec_module.POLL_PROPERTIES
+    )
+
+
 def test_action_uses_miot_service_action_did() -> None:
     class RecordingDevice:
         def __init__(self) -> None:
