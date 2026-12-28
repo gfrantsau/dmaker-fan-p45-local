@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import ClassVar
+
 from homeassistant.components.light import ColorMode, LightEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
@@ -21,7 +23,7 @@ class P45IndicatorLight(P45Entity, LightEntity):
     """Indicator light entity matching Xiaomi Miot's light converter."""
 
     _attr_name = "Indicator Light"
-    _attr_supported_color_modes = {ColorMode.ONOFF}
+    _attr_supported_color_modes: ClassVar[set[ColorMode]] = {ColorMode.ONOFF}
     _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, coordinator) -> None:
