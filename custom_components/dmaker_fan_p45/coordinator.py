@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from datetime import timedelta
 import logging
 import time
+from datetime import timedelta
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
@@ -77,7 +77,7 @@ class P45Coordinator(DataUpdateCoordinator[dict[str, Any]]):
             raise UpdateFailedUnreachable(
                 f"Unable to reach dmaker.fan.p45 at {self.host}: {err}"
             ) from err
-        except Exception as err:  # noqa: BLE001
+        except Exception as err:
             raise UpdateFailed(
                 f"Error communicating with dmaker.fan.p45: {err}"
             ) from err
