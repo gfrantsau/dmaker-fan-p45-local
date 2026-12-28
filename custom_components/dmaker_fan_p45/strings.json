@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Mijia Smart Tower Fan 2",
+        "description": "Connect locally using the fan IP address and its 32-character Xiaomi token.",
+        "data": {
+          "host": "IP address",
+          "token": "Token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the device.",
+      "invalid_token": "Invalid token. Enter 32 hexadecimal characters.",
+      "wrong_model": "This device is not dmaker.fan.p45."
+    },
+    "abort": {
+      "already_configured": "This fan is already configured."
+    }
+  }
+}
