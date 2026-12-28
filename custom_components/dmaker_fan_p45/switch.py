@@ -5,8 +5,9 @@ from dataclasses import dataclass
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
-from homeassistant.core import HomeAssistant
+from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.core import HomeAssistant
 
 from .entity import P45Entity
 
@@ -19,10 +20,17 @@ class P45SwitchDescription:
 
 
 DESCRIPTIONS = [
-    P45SwitchDescription(key="alarm", name="Alarm"),
-    P45SwitchDescription(key="horizontal_swing", name="Horizontal Swing"),
     P45SwitchDescription(
-        key="child_lock",
+        key="alarm",
+        name="Alarm",
+        entity_category=EntityCategory.CONFIG,
+    ),
+    P45SwitchDescription(
+        key="horizontal_swing",
+        name="Horizontal Swing",
+    ),
+    P45SwitchDescription(
+        key="physical_controls_locked",
         name="Physical Control Locked",
         entity_category=EntityCategory.CONFIG,
     ),
@@ -42,7 +50,7 @@ async def async_setup_entry(
     )
 
 
-class P45Switch(P45Entity, SwitchEntity):
+class P45Switch(P45Entity, SwitchEntity, RestoreEntity):
     entity_description: P45SwitchDescription
 
     def __init__(
@@ -55,7 +63,8 @@ class P45Switch(P45Entity, SwitchEntity):
 
     @property
     def is_on(self) -> bool:
-        return bool(self.coordinator.value(self.entity_description.key))
+        value = self.coordinator.value(self.entity_description.key)
+        return bool(value) if value is not None else False
 
     async def async_turn_on(self, **kwargs) -> None:
         await self.coordinator.async_set_property(
